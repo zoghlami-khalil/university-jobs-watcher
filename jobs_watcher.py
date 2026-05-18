@@ -5,15 +5,21 @@ from email.mime.text import MIMEText
 
 import feedparser
 
-FEED_URL = os.getenv("FEED_URL", "https://jobs.oakland.edu/postings/all_jobs.atom")
+
+def env(name: str, default: str | None = None) -> str | None:
+    value = os.getenv(name)
+    return value if value else default
+
+
+FEED_URL = env("FEED_URL", "https://jobs.oakland.edu/postings/all_jobs.atom")
 STATE_FILE = "seen_jobs.json"
 
-SMTP_SERVER = os.getenv("SMTP_SERVER", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
-EMAIL_FROM = os.getenv("EMAIL_FROM")
-EMAIL_TO = os.getenv("EMAIL_TO")
-SMTP_USER = os.getenv("SMTP_USER", EMAIL_FROM)
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
+SMTP_SERVER = env("SMTP_SERVER", "smtp.gmail.com")
+SMTP_PORT = int(env("SMTP_PORT", "587"))
+EMAIL_FROM = env("EMAIL_FROM")
+EMAIL_TO = env("EMAIL_TO")
+SMTP_USER = env("SMTP_USER", EMAIL_FROM)
+SMTP_PASSWORD = env("SMTP_PASSWORD")
 
 
 def load_seen() -> set[str]:

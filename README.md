@@ -2,7 +2,7 @@
 
 Polls a university's jobs Atom feed every 4 hours via GitHub Actions and emails you when new postings appear. No server, no scraping, no maintenance.
 
-Defaults to [Oakland University's feed](https://jobs.oakland.edu/postings/all_jobs.atom) (Go grizzlies). Point `FEED_URL` at any other Atom feed to watch a different school or job board.
+Defaults to [Oakland University's feed](https://jobs.oakland.edu/postings/all_jobs.atom) *(Go grizzlies)*. Point `FEED_URL` at any other Atom feed to watch a different school or job board.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Defaults to [Oakland University's feed](https://jobs.oakland.edu/postings/all_jo
 | `SMTP_PORT` | no | Defaults to `587` |
 | `FEED_URL` | no | Atom feed URL of the job board you want to watch. Defaults to Oakland University. |
 
-**3. Enable Actions** — open the *Actions* tab and click the green button.
+**3. Enable Actions** — open the Actions tab. If you see a green button asking to enable workflows, click it. Otherwise, you're good.
 
 That's it. The first run records all current postings as "seen" silently. You'll only get emails about postings added afterward. To run it immediately: *Actions → Check Jobs → Run workflow*.
 
